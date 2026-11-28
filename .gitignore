@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.local
+
+# Uploaded user images
+uploads/*
+!uploads/.gitkeep
+
+# Log files
+*.log
+
+# Editor and system files
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,132 @@
+<!-- Shared application navigation -->
+<div class="mobile-bar">
+  <a href="/" class="brand brand-mobile" aria-label="UserHub home">
+    <span class="brand-mark"><svg class="app-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="8" height="8" rx="2" />
+        <rect x="13" y="3" width="8" height="8" rx="2" />
+        <rect x="3" y="13" width="8" height="8" rx="2" />
+        <rect x="13" y="13" width="8" height="8" rx="2" />
+      </svg></span>
+    <span class="brand-name">user<span>hub</span><span class="brand-dot">.</span></span>
+  </a>
+  <button type="button" class="mobile-menu-button" id="menuToggle" aria-label="Open navigation"
+    aria-controls="appSidebar" aria-expanded="false">
+    <svg class="app-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 6h16M4 12h16M4 18h16" />
+    </svg>
+  </button>
+</div>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<aside class="sidebar" id="appSidebar" aria-label="Application sidebar">
+  <div class="sidebar-inner">
+    <a href="/" class="brand" aria-label="UserHub dashboard">
+      <span class="brand-mark"><svg class="app-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="8" height="8" rx="2" />
+          <rect x="13" y="3" width="8" height="8" rx="2" />
+          <rect x="3" y="13" width="8" height="8" rx="2" />
+          <rect x="13" y="13" width="8" height="8" rx="2" />
+        </svg></span>
+      <span class="brand-name">user<span>hub</span><span class="brand-dot">.</span></span>
+    </a>
+
+    <div class="workspace-label"><span class="workspace-line"></span> WORKSPACE</div>
+    <nav class="side-nav" aria-label="Main navigation">
+      <a href="/" class="side-link" data-nav="dashboard">
+        <svg class="app-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="5" cy="5" r="1" />
+          <circle cx="12" cy="5" r="1" />
+          <circle cx="19" cy="5" r="1" />
+          <circle cx="5" cy="12" r="1" />
+          <circle cx="12" cy="12" r="1" />
+          <circle cx="19" cy="12" r="1" />
+          <circle cx="5" cy="19" r="1" />
+          <circle cx="12" cy="19" r="1" />
+          <circle cx="19" cy="19" r="1" />
+        </svg>
+        <span>Overview</span>
+      </a>
+      <a href="/addUser" class="side-link" data-nav="add">
+        <svg class="app-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="9" cy="8" r="4" />
+          <path d="M2 21v-2a7 7 0 0 1 14 0m4-12v8m-4-4h8" />
+        </svg>
+        <span>Add user</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-note">
+        <span class="sidebar-note-icon"><svg class="app-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m8 8-4 4 4 4m8-8 4 4-4 4m-3-11-2 22" />
+          </svg></span>
+        <strong>Developer project</strong>
+        <p>A clean, simple place to manage your user directory.</p>
+      </div>
+      <div class="sidebar-user">
+        <div class="sidebar-user-avatar"><svg class="app-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="10" cy="7" r="3" />
+            <path d="M3 20v-2a6 6 0 0 1 12 0" />
+            <circle cx="19" cy="16" r="3" />
+            <path d="M19 11v2m0 6v2m-5-5h2m6 0h-1" />
+          </svg></div>
+        <div>
+          <strong>UserHub</strong>
+          <span>Management workspace</span>
+        </div>
+        <svg class="app-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="5" cy="12" r="1" />
+          <circle cx="12" cy="12" r="1" />
+          <circle cx="19" cy="12" r="1" />
+        </svg>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<script>
+  (() => {
+    const pathname = window.location.pathname;
+    const current = pathname === '/addUser' ? 'add' : 'dashboard';
+    document.querySelectorAll('[data-nav]').forEach((link) => {
+      if (link.dataset.nav === current) {
+        link.classList.add('is-active');
+        link.setAttribute('aria-current', 'page');
+      }
+    });
+
+    const toggle = document.getElementById('menuToggle');
+    const sidebar = document.getElementById('appSidebar');
+    const backdrop = document.getElementById('sidebarBackdrop');
+    const closeMenu = () => {
+      sidebar.classList.remove('is-open');
+      backdrop.hidden = true;
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Open navigation');
+      document.body.classList.remove('menu-open');
+    };
+    toggle.addEventListener('click', () => {
+      const open = !sidebar.classList.contains('is-open');
+      sidebar.classList.toggle('is-open', open);
+      backdrop.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+      document.body.classList.toggle('menu-open', open);
+    });
+    backdrop.addEventListener('click', closeMenu);
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeMenu();
+    });
+    sidebar.querySelectorAll('.side-link').forEach((link) => {
+      link.addEventListener('click', closeMenu);
+    });
+  })();
+</script>
